@@ -1,0 +1,79 @@
+Go接收器
+
+2019年9月23日
+10:55
+
+import"fmt"
+
+typeMutatablestruct{
+aint
+bint
+}
+
+func(m  Mutatable)StayTheSame(){
+m.a=5
+m.b=7
+}
+
+func(m  *Mutatable)Mutate(){
+m.a=5
+m.b=7
+}
+
+funcmain(){
+m:=&Mutatable{0,0}
+//fmt.Println(m)
+m.StayTheSame()
+fmt.Println(m)
+m.Mutate()
+fmt.Println(m)}
+
+
+输出结果：
+1. &{0 0}
+2. &{0 0}
+3. &{5 7}
+
+
+· Go不支持函数重载，所以某个接收者（receiver）的某个方法只能对应一个函数
+· Go不像其他语言可以写class，然后在class中写方法，
+· 可以在函数名前加接收者/接收器（receiver),这样编译器就知道这个函数属于那个struct，接收者不仅可以是struct类型，还可以是任意自定义的其他类型
+一个值类型：
+	
+指针：
+		
+		
+		
+这意味着StayTheSame不是一个独立的功能。函数名称前面的括号是Go定义这些函数将在其上运行的对象的方式。所以，本质上StayTheSame是一个类型处理程序的方法，可以使用类型处理程序的任何对象来调用，比如m。
+		
+		
+		
+		
+		
+		
+参数：
+不定长变参特性：
+1、不可以在不定长变参后边添加其他参数 func b(a ...int, b string)， 这种写法是错误的
+2、不定长参数可以放在其他参数后边 func b(b string, a ...int)
+
+
+
+struct特性：
+• Go中的struct与C中的struct非常相似，并且Go没有class
+• 使用 type <Name> struct{} 定义结构，名称遵循可见性规则
+• 支持指向自身的指针类型成员
+• 支持匿名结构，可用作成员或定义成员变量
+• 匿名结构也可以用于map的值
+• 可以使用字面值对结构进行初始化
+• 允许直接通过指针来读写结构成员
+• 相同类似的成员可进行直接拷贝赋值
+• 支持 == 与 != 比较运算符，但不支持 > 或 <
+• 支持匿名字段，本质上是定义了以某个类型名为名称的字段
+• 嵌入结构作为匿名字段看起来像继承，但不是继承
+• 可以使用匿名字段指针
+
+
+
+
+
+
